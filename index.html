@@ -96,6 +96,7 @@ pre{background:#10231f;color:#bfe;padding:12px;border-radius:8px;max-height:140p
  <div id="v-s">
   <div class="card"><div class="bar">
    <div><label for="fm">Filter bulan</label><input type="month" id="fm"></div>
+   <div><label for="fs">Urutkan</label><select id="fs"><option value="a">Terlama ke terbaru</option><option value="d">Terbaru ke terlama</option></select></div>
    <div><label for="fq">Cari</label><input id="fq" placeholder="Nomor, tujuan, perihal"></div>
    <button class="btn sec" id="fr">Semua bulan</button>
    <button class="btn su" id="nw">+ Surat baru</button>
@@ -224,7 +225,7 @@ function go(v){$$('nav button').forEach(b=>b.classList.toggle('a',b.dataset.v===
 $$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 function view(){
  const m=$('#fm').value,q=$('#fq').value.toLowerCase();
- return S.surat.filter(s=>(!m||s.tanggal.startsWith(m))&&(!q||(s.nomor+s.tujuan+s.perihal+s.bidang).toLowerCase().includes(q))).sort((a,b)=>sk(a)<sk(b)?-1:1);
+ return S.surat.filter(s=>(!m||s.tanggal.startsWith(m))&&(!q||(s.nomor+s.tujuan+s.perihal+s.bidang).toLowerCase().includes(q))).sort((a,b)=>(sk(a)<sk(b)?-1:1)*($('#fs').value==='d'?-1:1));
 }
 function render(){
  if(!me)return;
@@ -234,7 +235,7 @@ function render(){
  $$('[data-d]').forEach(b=>b.onclick=()=>{if(confirm('Hapus surat ini?')){del('surat',b.dataset.d);render();toast('Surat dihapus')}});
  if(isSu()&&!$('#v-p').classList.contains('hide'))fillSet();
 }
-['fm','fq'].forEach(i=>$('#'+i).oninput=render);
+['fm','fq'].forEach(i=>$('#'+i).oninput=render);$('#fs').onchange=render;
 $('#fr').onclick=()=>{$('#fm').value='';$('#fq').value='';render()};
 
 function dlg(html,onsub){const d=$('#dl'),f=$('#df');f.innerHTML=html;f.onsubmit=async e=>{e.preventDefault();if(await onsub(f)!==false)d.close()};$$('[data-c]',f).forEach(b=>b.onclick=()=>d.close());d.showModal()}
