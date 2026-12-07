@@ -117,8 +117,7 @@ pre{background:#10231f;color:#bfe;padding:12px;border-radius:8px;max-height:140p
 
  <div id="v-p" class="hide">
   <div class="card"><h3>Umum</h3>
-   <div class="g2"><div><label for="kd">Kode dinas (bagian nomor surat)</label><input id="kd"></div>
-   <div><label for="au">Alamat Google Apps Script (Web app URL)</label><input id="au" placeholder="https://script.google.com/macros/s/.../exec"></div></div>
+   <div class="g2"><div><label for="kd">Kode dinas (bagian nomor surat)</label><input id="kd"></div></div>
    <button class="btn" style="margin-top:12px" id="sg">Simpan pengaturan</button></div>
   <div class="card"><h3>Akun bidang</h3>
    <div class="g2"><div><label for="nn">Nama bidang</label><input id="nn"></div><div><label for="nu">Nama pengguna</label><input id="nu" autocapitalize="none"></div>
@@ -280,13 +279,13 @@ function dl(blob,name){const a=document.createElement('a');a.href=URL.createObje
 
 /* ---------- pengaturan ---------- */
 function fillSet(){
- $('#kd').value=S.settings.kodeDinas||'';$('#au').value=API_URL||S.api;$('#au').disabled=!!API_URL;
+ $('#kd').value=S.settings.kodeDinas||'';
  $('#ub').innerHTML=S.users.filter(u=>u.role!=='super').map(u=>`<tr><td data-l="Bidang">${esc(u.nama)}</td><td data-l="Pengguna">${esc(u.id)}</td><td><button class="btn sm sec" data-r="${esc(u.id)}">Atur ulang sandi</button> <button class="btn sm dg" data-x="${esc(u.id)}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="3" class="emp">Belum ada akun bidang.</td></tr>';
  $$('[data-r]').forEach(b=>b.onclick=async()=>{const p=prompt('Sandi baru untuk '+b.dataset.r);if(p){put('users',{id:b.dataset.r,hash:await hp(p)});toast('Sandi diganti')}});
  $$('#ub [data-x]').forEach(b=>b.onclick=()=>{if(confirm('Hapus akun ini? Surat miliknya tetap tersimpan.')){del('users',b.dataset.x);fillSet()}});
  $('#fl').innerHTML=S.feedback.slice().reverse().map(f=>`<p style="border-bottom:1px solid var(--ln);padding-bottom:8px"><b>${esc(f.user)}</b> - ${'★'.repeat(+f.rating)} - ${esc(f.tipe)}<br>${esc(f.pesan)}</p>`).join('')||'<p class="emp">Belum ada masukan.</p>';
 }
-$('#sg').onclick=()=>{put('settings',{id:'kodeDinas',value:$('#kd').value.trim()});if(!API_URL){S.api=$('#au').value.trim();save()}toast('Pengaturan disimpan');sync()};
+$('#sg').onclick=()=>{put('settings',{id:'kodeDinas',value:$('#kd').value.trim()});toast('Pengaturan disimpan');sync()};
 $('#nb').onclick=async()=>{
  const n=$('#nn').value.trim(),u=$('#nu').value.trim().toLowerCase(),p=$('#np').value,q=$('#nq').value.trim(),a=$('#na').value;
  if(!n||!u||!p||!q||!a)return toast('Lengkapi semua kolom');
